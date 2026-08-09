@@ -1,0 +1,3 @@
+"""
+Configuraciones globales del Backend.
+"""
