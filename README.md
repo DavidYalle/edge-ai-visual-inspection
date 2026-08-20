@@ -1,3 +1,4 @@
+PROBANDO CAMBIO AL CLON
 # Sistema Inteligente de Inspección Visual Industrial con Edge AI
 
 > Industrial Visual Inspection System using the STM32MP257F-DK platform for automatic quality inspection of electrolytic capacitors through Computer Vision and Edge Artificial Intelligence.
