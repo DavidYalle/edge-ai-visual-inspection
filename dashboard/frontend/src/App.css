@@ -1,0 +1,253 @@
+/* ==========================================================================
+   1. VARIABLES DE TEMA (ROOT)
+   Se utilizan variables CSS para mantener consistencia en la paleta de colores.
+   Facilita la implementación futura de temas claros/oscuros.
+   ========================================================================== */
+:root {
+  --bg-main: #1d1e2c;       /* Fondo oscuro profundo general */
+  --bg-panel: #27293d;      /* Fondo ligeramente más claro para los paneles/tarjetas */
+  --cyan-neon: #00f2fe;     /* Color de acento principal brillante (botones, iconos, bordes) */
+  --cyan-dark: #00a8cc;     /* Versión apagada del cian para bordes secundarios y divisiones */
+  --text-main: #ffffff;     /* Texto principal en blanco */
+  --text-muted: #8e90a6;    /* Texto secundario grisáceo para no saturar la vista */
+  --border-color: #3b3d56;  /* Color sutil para líneas divisorias en tablas o listas */
+}
+
+/* Reseteo básico del modelo de caja para todos los elementos */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Contenedor padre general: limita el ancho máximo en pantallas ultra-anchas */
+.dashboard-container { 
+  padding: 20px; 
+  max-width: 1500px; 
+  margin: 0 auto; 
+}
+
+/* ==========================================================================
+   2. CABECERA (HEADER)
+   ========================================================================== */
+.top-bar {
+  display: flex; /* Distribuye Logo (izq), Título (centro), Botón (der) */
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--cyan-dark);
+}
+
+/* Estilos para encapsular el logo redondo proporcionado por diseño */
+.logo-container .cas-logo {
+  height: 80px; 
+  object-fit: contain;
+  background-color: #fefefe;
+  border-radius: 50%;
+  padding: 1px;
+  border: 2px solid var(--cyan-dark);
+}
+
+/* Títulos con efecto neón/resplandor en el texto para la estética industrial */
+.header-titles h1 {
+  font-size: 2rem;
+  letter-spacing: 2px;
+  color: var(--text-main);
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+}
+
+.header-titles p { color: var(--text-muted); font-size: 0.9rem; text-align: center; }
+
+/* Botones principales y de estado superior */
+.btn-connect {
+  background-color: transparent;
+  color: var(--cyan-neon);
+  border: 1px solid var(--cyan-neon);
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+/* Efecto hover interactivo: invierte colores y aumenta el glow del neón */
+.btn-connect:hover {
+  background-color: var(--cyan-neon);
+  color: var(--bg-main);
+  box-shadow: 0 0 12px var(--cyan-neon);
+}
+
+/* Etiqueta de conectado */
+.status-badge {
+  border: 1px solid #28a745;
+  padding: 6px 14px;
+  border-radius: 20px;
+  color: #28a745;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   3. ESTILOS BASE DE LOS PANELES (TARJETAS)
+   ========================================================================== */
+.panel {
+  background-color: var(--bg-panel);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  border-top: 3px solid var(--cyan-dark); /* Línea decorativa superior */
+}
+
+.panel h2 {
+  font-size: 1rem;
+  color: var(--cyan-neon);
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   4. DISTRIBUCIÓN GRID - SECCIÓN SUPERIOR (4 PANELES)
+   ========================================================================== */
+.dashboard-grid-top {
+  display: grid;
+  /* Crea columnas adaptables que se envuelven (wrap) si el contenedor es menor a 260px */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 15px;
+  align-items: stretch;
+  margin-bottom: 20px;
+}
+
+/* --- Panel 1: Controles --- */
+.button-group { 
+  display: flex; 
+  flex-direction: column;
+  gap: 10px; 
+}
+.button-group button {
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-start { background-color: var(--cyan-dark); color: white; }
+.btn-start:not(:disabled):hover { background-color: var(--cyan-neon); color: #000; }
+.btn-stop { background-color: #dc3545; color: white; }
+.btn-stop:not(:disabled):hover { background-color: #ff4d4d; }
+.btn-reset { background-color: #3b3d56; color: var(--text-muted); }
+.btn-reset:not(:disabled):hover { background-color: #4e5171; color: white; }
+button:disabled { opacity: 0.3; cursor: not-allowed; } /* Estilo visual para botones inactivos */
+
+/* --- Panel 2: Estado del Sistema --- */
+.status-list { list-style: none; }
+.status-list li {
+  display: flex;
+  justify-content: space-between; /* Texto a la izquierda, icono estado a la derecha */
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 4px;
+}
+
+/* --- Panel 3: Inspección en Vivo --- */
+.camera-feed {
+  background-color: #000;
+  height: 140px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--cyan-dark);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.live-image { width: 100%; height: 100%; object-fit: cover; }
+.feed-placeholder { color: var(--text-muted); font-size: 0.85rem; }
+.inspection-data p { margin-bottom: 5px; font-size: 0.85rem; display: flex; justify-content: space-between;}
+.highlight-green { color: #00ff88; font-weight: bold; }
+.highlight-cyan { color: var(--cyan-neon); font-weight: bold; }
+
+/* --- Panel 4: Estadísticas de Producción --- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Estructura interna de 2 columnas */
+  gap: 10px;
+}
+.stat-card {
+  background-color: rgba(0, 242, 254, 0.04); /* Fondo translúcido sutil */
+  padding: 10px;
+  border-radius: 6px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+.stat-card.full-width { grid-column: span 2; } /* Fuerza que esta tarjeta ocupe ambas columnas */
+.stat-card h3 { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px; }
+.cyan-text { color: var(--cyan-neon); font-size: 1.3rem; font-weight: bold; }
+
+/* ==========================================================================
+   5. DISTRIBUCIÓN GRID - SECCIÓN INFERIOR (GRÁFICA Y TABLA)
+   ========================================================================== */
+.dashboard-grid-bottom {
+  display: grid;
+  grid-template-columns: 1fr 2fr; /* Gráfica toma 1/3 de espacio, Tabla toma 2/3 */
+  gap: 15px;
+}
+
+/* --- Panel Inferior Izquierdo: Gráfica --- */
+.chart-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- Panel Inferior Derecho: Tabla --- */
+.table-wrapper {
+  max-height: 220px; /* Limita la altura */
+  overflow-y: auto;  /* Habilita barra de desplazamiento (scroll) vertical si hay muchos datos */
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse; /* Elimina espacio entre bordes de celdas */
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.history-table th {
+  background-color: #1d1e2c;
+  color: var(--cyan-neon);
+  padding: 10px;
+  position: sticky; /* Fija la cabecera de la tabla arriba cuando se hace scroll hacia abajo */
+  top: 0;
+  border-bottom: 1px solid var(--cyan-dark);
+}
+
+.history-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+/* Etiquetas dinámicas en la tabla para los resultados (Bueno / Malo) */
+.badge {
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+.badge-good { background-color: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88; }
+.badge-bad { background-color: rgba(220, 53, 69, 0.2); color: #ff4d4d; border: 1px solid #ff4d4d; }
+
+/* ==========================================================================
+   6. MEDIA QUERIES (RESPONSIVE DESIGN)
+   Garantiza que el diseño se vea bien en tablets o pantallas más pequeñas
+   ========================================================================== */
+@media (max-width: 900px) {
+  /* Cuando la pantalla sea menor a 900px, la gráfica y la tabla se apilarán en 1 sola columna vertical */
+  .dashboard-grid-bottom { grid-template-columns: 1fr; }
+}
