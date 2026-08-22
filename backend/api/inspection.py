@@ -1,6 +1,10 @@
+import os
+
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
+from core.config import settings
 from database.dependencies import get_db
 from schemas.inspection import (
     InspectionCreate,
@@ -63,3 +67,37 @@ def get_inspection_by_piece_id_endpoint(
         )
 
     return inspection
+
+
+@router.get(
+    "/{piece_id}/image"
+)
+def get_inspection_image_endpoint(
+    piece_id: int,
+    db: Session = Depends(get_db)
+):
+    """
+    Devuelve el archivo de imagen asociado a una inspección,
+    para que el Dashboard lo muestre.
+    """
+
+    inspection = get_inspection_by_piece_id(
+        db,
+        piece_id
+    )
+
+    if inspection is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No se encontró una inspección para piece_id={piece_id}"
+        )
+
+    image_path = os.path.join(settings.STORAGE_DIR, inspection.image_name)
+
+    if not os.path.exists(image_path):
+        raise HTTPException(
+            status_code=404,
+            detail="Archivo de imagen no encontrado en disco"
+        )
+
+    return FileResponse(image_path)
