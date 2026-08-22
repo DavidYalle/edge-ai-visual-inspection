@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     DATABASE_USER: str
     DATABASE_PASSWORD: str
 
+    # Carpeta donde se guardan las imágenes de cada inspección.
+    STORAGE_DIR: str = "storage/images"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         case_sensitive=True

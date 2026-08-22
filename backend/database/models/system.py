@@ -1,8 +1,9 @@
-from sqlalchemy import Boolean, Integer
+from sqlalchemy import Boolean, Enum, Integer
 
 from sqlalchemy.orm import Mapped, mapped_column
 
 from database.base import Base
+from database.enums import MotorStatus, SensorStatus
 
 
 class System(Base):
@@ -22,4 +23,28 @@ class System(Base):
         Boolean,
         nullable=False,
         default=False
+    )
+
+    motor_status: Mapped[MotorStatus] = mapped_column(
+        Enum(MotorStatus),
+        nullable=False,
+        default=MotorStatus.OFF
+    )
+
+    sensor_status: Mapped[SensorStatus] = mapped_column(
+        Enum(SensorStatus),
+        nullable=False,
+        default=SensorStatus.FREE
+    )
+
+    speed_desired: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        default=0
+    )
+
+    speed_actual: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        default=0
     )
